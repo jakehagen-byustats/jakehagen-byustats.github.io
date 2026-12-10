@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jake Hagen // Data Scientist &amp; Statistical Modeler</title>
+
+  <!-- Google Fonts: JetBrains Mono & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Custom Configuration -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            canvas: '#0d1117',
+            surface: '#161b22',
+            surfaceHover: '#1f242c',
+            borderSubtle: '#30363d',
+            textPrimary: '#e6edf3',
+            textSecondary: '#8b949e',
+            accentCyan: '#38bdf8',
+            accentEmerald: '#2ea043',
+          },
+          animation: {
+            blink: 'blink 1.1s step-end infinite',
+            fadeIn: 'fadeIn 0.25s ease-out forwards',
+          },
+          keyframes: {
+            blink: {
+              '0%, 100%': { opacity: '1' },
+              '50%': { opacity: '0' },
+            },
+            fadeIn: {
+              '0%': { opacity: '0', transform: 'translateY(-6px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-canvas text-textPrimary font-sans antialiased selection:bg-accentCyan/20 selection:text-accentCyan flex flex-col min-h-screen">
+
+  <!-- ===================================================================== -->
+  <!-- 1. STICKY TOP NAVIGATION BAR                                          -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-50 w-full bg-canvas/90 backdrop-blur-md border-b border-borderSubtle">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        
+        <!-- Left: Brand / Terminal Monogram -->
+        <a
+          href="#home"
+          onclick="navigateToSection('home')"
+          class="group flex items-center space-x-2.5 font-mono text-sm sm:text-base font-medium tracking-tight text-textPrimary hover:text-accentCyan transition-colors"
+        >
+          <span class="inline-flex items-center justify-center w-7 h-7 rounded bg-surface border border-borderSubtle text-accentCyan group-hover:border-accentCyan/60 transition-colors">
+            &gt;_
+          </span>
+          <span>~/jake-hagen</span>
+        </a>
+
+        <!-- Center/Right: Desktop Navigation Menu -->
+        <nav class="hidden md:flex items-center space-x-1" aria-label="Primary Navigation">
+          
+          <!-- Tab 1: Home -->
+          <a
+            href="#home"
+            data-nav="home"
+            onclick="navigateToSection('home')"
+            class="nav-link px-4 py-2 rounded-md font-mono text-sm text-textPrimary hover:text-accentCyan hover:bg-surface/60 transition-all"
+          >
+            Home
+          </a>
+
+          <!-- Tab 2: Projects Dropdown -->
+          <div
+            id="desktop-projects-dropdown-wrapper"
+            class="relative"
+            onmouseenter="openDesktopDropdown()"
+            onmouseleave="closeDesktopDropdownDelayed()"
+          >
+            <button
+              id="desktop-projects-btn"
+              type="button"
+              onclick="toggleDesktopDropdown(event)"
+              aria-expanded="false"
+              aria-haspopup="true"
+              class="nav-link inline-flex items-center space-x-1.5 px-4 py-2 rounded-md font-mono text-sm text-textSecondary hover:text-accentCyan hover:bg-surface/60 transition-all focus:outline-none focus:ring-2 focus:ring-accentCyan/40"
+            >
+              <span>Projects</span>
+              <svg
+                id="desktop-dropdown-chevron"
+                class="w-3.5 h-3.5 text-textSecondary transition-transform duration-200"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+
+            <!-- Dropdown Panel -->
+            <div
+              id="desktop-projects-menu"
+              role="menu"
+              aria-labelledby="desktop-projects-btn"
+              class="hidden absolute right-0 mt-2 w-80 rounded-lg bg-surface border border-borderSubtle shadow-2xl shadow-black/60 py-2 z-50 animate-fadeIn"
+            >
+              <div class="px-3.5 py-1.5 border-b border-borderSubtle/70 flex items-center justify-between">
+                <span class="font-mono text-[11px] uppercase tracking-wider text-textSecondary">
+                  Selected Case Studies
+                </span>
+                <a
+                  href="#projects"
+                  onclick="navigateToSection('projects'); closeDesktopDropdownImmediate();"
+                  class="font-mono text-[11px] text-accentCyan hover:underline"
+                >
+                  View All &rarr;
+                </a>
+              </div>
+
+              <div class="py-1">
+                <!-- Project 01: National Parks Trail Ratings (Unit 6 Project) -->
+                <a
+                  href="#project/national-parks-ancova"
+                  onclick="openProjectPage('national-parks-ancova', event)"
+                  role="menuitem"
+                  class="block px-3.5 py-2.5 hover:bg-surfaceHover transition-colors group"
+                >
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-xs font-medium text-textPrimary group-hover:text-accentCyan transition-colors">
+                      01 // National Park Trail Ratings
+                    </span>
+                    <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-accentEmerald/10 text-accentEmerald border border-accentEmerald/20">
+                      R / ANCOVA
+                    </span>
+                  </div>
+                  <p class="text-xs text-textSecondary mt-1 line-clamp-1">
+                    Modeling 5-star trail ratings by elevation, traffic &amp; park
+                  </p>
+                </a>
+
+                <!-- Project 02 -->
+                <a
+                  href="#project/sports-analytics"
+                  onclick="openProjectPage('sports-analytics', event)"
+                  role="menuitem"
+                  class="block px-3.5 py-2.5 hover:bg-surfaceHover transition-colors group"
+                >
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-xs font-medium text-textPrimary group-hover:text-accentCyan transition-colors">
+                      02 // Predictive Sports Analytics
+                    </span>
+                    <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-accentCyan/10 text-accentCyan border border-accentCyan/20">
+                      XGBoost
+                    </span>
+                  </div>
+                  <p class="text-xs text-textSecondary mt-1 line-clamp-1">
+                    Win-probability modeling &amp; player tracking telemetry
+                  </p>
+                </a>
+
+                <!-- Project 03 -->
+                <a
+                  href="#project/nlp-sentiment"
+                  onclick="openProjectPage('nlp-sentiment', event)"
+                  role="menuitem"
+                  class="block px-3.5 py-2.5 hover:bg-surfaceHover transition-colors group"
+                >
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-xs font-medium text-textPrimary group-hover:text-accentCyan transition-colors">
+                      03 // NLP Market Sentiment Engine
+                    </span>
+                    <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-accentEmerald/10 text-accentEmerald border border-accentEmerald/20">
+                      PyTorch
+                    </span>
+                  </div>
+                  <p class="text-xs text-textSecondary mt-1 line-clamp-1">
+                    Transformer fine-tuning on earnings calls &amp; financial news
+                  </p>
+                </a>
+
+                <!-- Project 04 -->
+                <a
+                  href="#project/churn-survival"
+                  onclick="openProjectPage('churn-survival', event)"
+                  role="menuitem"
+                  class="block px-3.5 py-2.5 hover:bg-surfaceHover transition-colors group"
+                >
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-xs font-medium text-textPrimary group-hover:text-accentCyan transition-colors">
+                      04 // Customer Churn Survival Model
+                    </span>
+                    <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-accentCyan/10 text-accentCyan border border-accentCyan/20">
+                      Lifelines
+                    </span>
+                  </div>
+                  <p class="text-xs text-textSecondary mt-1 line-clamp-1">
+                    Cox proportional hazards &amp; retention uplift scoring
+                  </p>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 3: About -->
+          <a
+            href="#about"
+            data-nav="about"
+            onclick="navigateToSection('about')"
+            class="nav-link px-4 py-2 rounded-md font-mono text-sm text-textSecondary hover:text-accentCyan hover:bg-surface/60 transition-all"
+          >
+            About
+          </a>
+        </nav>
+
+        <!-- Mobile Hamburger Button -->
+        <div class="flex md:hidden">
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            onclick="toggleMobileMenu()"
+            aria-controls="mobile-menu"
+            aria-expanded="false"
+            class="inline-flex items-center justify-center p-2.5 rounded-md text-textSecondary hover:text-textPrimary hover:bg-surface border border-transparent hover:border-borderSubtle focus:outline-none focus:ring-2 focus:ring-accentCyan/40 transition-colors"
+          >
+            <span class="sr-only">Open main menu</span>
+            <svg id="hamburger-icon" class="w-5 h-5 block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="close-icon" class="w-5 h-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Collapsible Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden bg-surface border-b border-borderSubtle px-4 pt-3 pb-5 space-y-1.5">
+      <a
+        href="#home"
+        onclick="navigateToSection('home'); closeMobileMenu();"
+        class="block px-3 py-2.5 rounded-md font-mono text-sm text-textPrimary hover:bg-surfaceHover hover:text-accentCyan transition-colors"
+      >
+        Home
+      </a>
+
+      <div class="rounded-md overflow-hidden">
+        <button
+          id="mobile-projects-toggle"
+          type="button"
+          onclick="toggleMobileProjectsSubmenu()"
+          aria-expanded="false"
+          class="w-full flex items-center justify-between px-3 py-2.5 rounded-md font-mono text-sm text-textSecondary hover:bg-surfaceHover hover:text-accentCyan transition-colors"
+        >
+          <span>Projects</span>
+          <svg
+            id="mobile-projects-chevron"
+            class="w-4 h-4 transition-transform duration-200"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+
+        <div id="mobile-projects-submenu" class="hidden pl-3 pr-1 py-1.5 space-y-1 border-l border-borderSubtle ml-3 mt-1">
+          <a
+            href="#project/national-parks-ancova"
+            onclick="openProjectPage('national-parks-ancova', event); closeMobileMenu();"
+            class="block px-3 py-2 rounded-md font-mono text-xs text-textSecondary hover:text-accentCyan hover:bg-surfaceHover transition-colors"
+          >
+            01 // National Park Trail Ratings
+          </a>
+          <a
+            href="#project/sports-analytics"
+            onclick="openProjectPage('sports-analytics', event); closeMobileMenu();"
+            class="block px-3 py-2 rounded-md font-mono text-xs text-textSecondary hover:text-accentCyan hover:bg-surfaceHover transition-colors"
+          >
+            02 // Predictive Sports Analytics
+          </a>
+          <a
+            href="#project/nlp-sentiment"
+            onclick="openProjectPage('nlp-sentiment', event); closeMobileMenu();"
+            class="block px-3 py-2 rounded-md font-mono text-xs text-textSecondary hover:text-accentCyan hover:bg-surfaceHover transition-colors"
+          >
+            03 // NLP Market Sentiment Engine
+          </a>
+          <a
+            href="#project/churn-survival"
+            onclick="openProjectPage('churn-survival', event); closeMobileMenu();"
+            class="block px-3 py-2 rounded-md font-mono text-xs text-textSecondary hover:text-accentCyan hover:bg-surfaceHover transition-colors"
+          >
+            04 // Customer Churn Survival Model
+          </a>
+          <a
+            href="#projects"
+            onclick="navigateToSection('projects'); closeMobileMenu();"
+            class="block px-3 py-2 rounded-md font-mono text-xs text-accentCyan hover:surfaceHover transition-colors"
+          >
+            View All Projects &rarr;
+          </a>
+        </div>
+      </div>
+
+      <a
+        href="#about"
+        onclick="navigateToSection('about'); closeMobileMenu();"
+        class="block px-3 py-2.5 rounded-md font-mono text-sm text-textSecondary hover:bg-surfaceHover hover:text-accentCyan transition-colors"
+      >
+        About
+      </a>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN CONTENT CONTAINER                                                -->
+  <!-- ===================================================================== -->
+  <main class="flex-grow">
+
+    <!-- =================================================================== -->
+    <!-- STANDARD PORTFOLIO VIEW (Home, Projects Overview, About)            -->
+    <!-- =================================================================== -->
+    <div id="portfolio-main-view">
+
+      <!-- 2. HERO SECTION -->
+      <section id="home" class="pt-16 pb-20 sm:pt-24 sm:pb-28 border-b border-borderSubtle/60">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="max-w-3xl">
+            
+            <!-- Terminal Status Pill -->
+            <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-surface border border-borderSubtle mb-6">
+              <span class="w-2 h-2 rounded-full bg-accentEmerald animate-pulse"></span>
+              <span class="font-mono text-xs text-textSecondary">
+                status: <span class="text-textPrimary">open to data analytics &amp; statistics opportunities</span>
+              </span>
+            </div>
+
+            <!-- Typewriter Headline -->
+            <h1 class="font-mono text-3xl sm:text-5xl font-bold tracking-tight text-textPrimary leading-tight">
+              Jake Hagen<span class="text-accentCyan">.</span>
+              <span class="block text-xl sm:text-2xl font-normal text-textSecondary mt-3">
+                <span class="text-accentCyan">&gt;</span> <span id="typewriter-role">Data Scientist &amp; Statistician</span><span class="inline-block w-2.5 h-5 sm:h-6 bg-accentCyan ml-1 align-middle animate-blink"></span>
+              </span>
+            </h1>
+
+            <!-- Biography -->
+            <p class="mt-6 text-base sm:text-lg text-textSecondary leading-relaxed max-w-2xl">
+              I transform noisy, real-world datasets into clear statistical models and actionable insights. Studying Statistics at Brigham Young University with a focus on linear modeling, experimental design, and data-driven decision-making.
+            </p>
+
+            <!-- Core Stack Badges -->
+            <div class="mt-7 flex flex-wrap items-center gap-2 font-mono text-xs">
+              <span class="px-2.5 py-1 rounded bg-surface border border-borderSubtle text-textPrimary">R / Tidyverse</span>
+              <span class="px-2.5 py-1 rounded bg-surface border border-borderSubtle text-textPrimary">Python</span>
+              <span class="px-2.5 py-1 rounded bg-surface border border-borderSubtle text-textPrimary">SQL</span>
+              <span class="px-2.5 py-1 rounded bg-surface border border-borderSubtle text-textPrimary">Quarto</span>
+              <span class="px-2.5 py-1 rounded bg-surface border border-borderSubtle text-textPrimary">Tableau</span>
+              <span class="px-2.5 py-1 rounded bg-surface border border-borderSubtle text-textPrimary">Excel / VBA</span>
+            </div>
+
+            <!-- Primary Call-To-Actions -->
+            <div class="mt-9 flex flex-wrap items-center gap-4">
+              <a
+                href="#projects"
+                class="inline-flex items-center justify-center px-5 py-2.5 rounded-md font-mono text-sm font-medium bg-accentCyan text-canvas hover:bg-accentCyan/90 transition-all shadow-lg shadow-accentCyan/10"
+              >
+                Explore Projects &darr;
+              </a>
+              <button
+                type="button"
+                onclick="openProjectPage('national-parks-ancova', event)"
+                class="inline-flex items-center justify-center px-5 py-2.5 rounded-md font-mono text-sm font-medium bg-surface text-accentEmerald border border-accentEmerald/40 hover:border-accentEmerald transition-all"
+              >
+                Featured: National Parks Study &rarr;
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. FEATURED PROJECTS SECTION -->
+      <section id="projects" class="py-20 border-b border-borderSubtle/60">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          
+          <!-- Section Header -->
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
+            <div>
+              <span class="font-mono text-xs uppercase tracking-widest text-accentCyan">// 01. Selected Work</span>
+              <h2 class="font-mono text-2xl sm:text-3xl font-bold text-textPrimary mt-1">
+                Featured Case Studies
+              </h2>
+            </div>
+            <p class="text-sm text-textSecondary max-w-md">
+              Click any card below—or select from the <span class="font-mono text-textPrimary">Projects</span> dropdown—to inspect full statistical methods, code, and findings.
+            </p>
+          </div>
+
+          <!-- 2x2 Minimalist Project Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            
+            <!-- Card 01: Unit 6 Project (National Park Trail Ratings ANCOVA) -->
+            <article
+              onclick="openProjectPage('national-parks-ancova', event)"
+              class="cursor-pointer group rounded-lg bg-surface border border-accentCyan/40 hover:border-accentCyan p-6 transition-all flex flex-col justify-between shadow-lg shadow-accentCyan/5"
+            >
+              <div>
+                <div class="flex items-center justify-between font-mono text-xs text-textSecondary mb-3">
+                  <span class="text-accentEmerald">01 // STATISTICAL MODELING (UNIT 6)</span>
+                  <span class="text-accentCyan group-hover:translate-x-0.5 transition-transform">Open Study &rarr;</span>
+                </div>
+                <h3 class="font-mono text-lg font-semibold text-textPrimary group-hover:text-accentCyan transition-colors">
+                  What Actually Makes a National Park Trail 5 Stars?
+                </h3>
+                <p class="mt-2.5 text-sm text-textSecondary leading-relaxed">
+                  An ANCOVA study of 3,313 AllTrails reviews across 60 U.S. National Parks evaluating how elevation gain, trail length, difficulty, and hiker traffic impact average user ratings.
+                </p>
+              </div>
+              <div class="mt-6 pt-4 border-t border-borderSubtle/60 flex items-center justify-between font-mono text-xs">
+                <span class="text-accentEmerald">R&sup2; = 0.251 &bull; F(69, 3233) = 15.69</span>
+                <span class="text-textSecondary">R &bull; ggplot2 &bull; Quarto</span>
+              </div>
+            </article>
+
+            <!-- Card 02 -->
+            <article
+              onclick="openProjectPage('sports-analytics', event)"
+              class="cursor-pointer group rounded-lg bg-surface border border-borderSubtle hover:border-accentCyan/60 p-6 transition-all flex flex-col justify-between"
+            >
+              <div>
+                <div class="flex items-center justify-between font-mono text-xs text-textSecondary mb-3">
+                  <span>02 // SPORTS TELEMETRY</span>
+                  <span class="text-accentCyan group-hover:translate-x-0.5 transition-transform">Open Page &rarr;</span>
+                </div>
+                <h3 class="font-mono text-lg font-semibold text-textPrimary group-hover:text-accentCyan transition-colors">
+                  Predictive Sports Analytics
+                </h3>
+                <p class="mt-2.5 text-sm text-textSecondary leading-relaxed">
+                  Real-time win-probability engine trained on 1.4M spatiotemporal tracking frames using gradient-boosted decision trees and Bayesian state-space priors.
+                </p>
+              </div>
+              <div class="mt-6 pt-4 border-t border-borderSubtle/60 flex items-center justify-between font-mono text-xs">
+                <span class="text-accentEmerald">Brier Score: 0.142</span>
+                <span class="text-textSecondary">Python &bull; XGBoost</span>
+              </div>
+            </article>
+
+            <!-- Card 03 -->
+            <article
+              onclick="openProjectPage('nlp-sentiment', event)"
+              class="cursor-pointer group rounded-lg bg-surface border border-borderSubtle hover:border-accentCyan/60 p-6 transition-all flex flex-col justify-between"
+            >
+              <div>
+                <div class="flex items-center justify-between font-mono text-xs text-textSecondary mb-3">
+                  <span>03 // FINANCIAL NLP</span>
+                  <span class="text-accentCyan group-hover:translate-x-0.5 transition-transform">Open Page &rarr;</span>
+                </div>
+                <h3 class="font-mono text-lg font-semibold text-textPrimary group-hover:text-accentCyan transition-colors">
+                  NLP Market Sentiment Engine
+                </h3>
+                <p class="mt-2.5 text-sm text-textSecondary leading-relaxed">
+                  Domain-adapted transformer pipeline extracting forward-looking risk signals and tone shifts across 45,000+ quarterly earnings call transcripts.
+                </p>
+              </div>
+              <div class="mt-6 pt-4 border-t border-borderSubtle/60 flex items-center justify-between font-mono text-xs">
+                <span class="text-accentEmerald">Macro F1: 0.89</span>
+                <span class="text-textSecondary">PyTorch &bull; HuggingFace</span>
+              </div>
+            </article>
+
+            <!-- Card 04 -->
+            <article
+              onclick="openProjectPage('churn-survival', event)"
+              class="cursor-pointer group rounded-lg bg-surface border border-borderSubtle hover:border-accentCyan/60 p-6 transition-all flex flex-col justify-between"
+            >
+              <div>
+                <div class="flex items-center justify-between font-mono text-xs text-textSecondary mb-3">
+                  <span>04 // SURVIVAL ANALYSIS</span>
+                  <span class="text-accentCyan group-hover:translate-x-0.5 transition-transform">Open Page &rarr;</span>
+                </div>
+                <h3 class="font-mono text-lg font-semibold text-textPrimary group-hover:text-accentCyan transition-colors">
+                  Customer Churn Survival Model
+                </h3>
+                <p class="mt-2.5 text-sm text-textSecondary leading-relaxed">
+                  Time-to-event Cox proportional hazards &amp; uplift modeling framework identifying high-LTV accounts at risk of churn 60 days prior to cancellation.
+                </p>
+              </div>
+              <div class="mt-6 pt-4 border-t border-borderSubtle/60 flex items-center justify-between font-mono text-xs">
+                <span class="text-accentEmerald">C-Index: 0.84</span>
+                <span class="text-textSecondary">R &bull; Lifelines &bull; SQL</span>
+              </div>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. ABOUT SECTION -->
+      <section id="about" class="py-20">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            
+            <!-- Left Column: Narrative -->
+            <div class="lg:col-span-7">
+              <span class="font-mono text-xs uppercase tracking-widest text-accentCyan">// 02. About</span>
+              <h2 class="font-mono text-2xl sm:text-3xl font-bold text-textPrimary mt-1">
+                Statistical Rigor &amp; Clear Communication
+              </h2>
+              <div class="mt-5 space-y-4 text-sm sm:text-base text-textSecondary leading-relaxed">
+                <p>
+                  I am a Statistics undergraduate at Brigham Young University passionate about turning complex empirical data into transparent, reproducible findings. Whether evaluating trail satisfaction across U.S. National Parks or analyzing sports analytics, I prioritize clean modeling assumptions and interpretable
